@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<title>동갑쪽지 회원 탈퇴 요청</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffaf6;--ink:#1d1b1a;--mute:#6f655f;--line:#efe4dc;--pt:#ff5a36;--pt2:#ffe3da;--note:#fff6d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Gowun Dodum",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px max(5vw,18px) 80px}
+.logo{font-family:"Black Han Sans",sans-serif;color:var(--pt);font-size:20px;text-decoration:none}
+h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(28px,6vw,38px);line-height:1.15;margin:18px 0 6px}
+h2{font-size:18px;margin:34px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:20px 0 6px}
+p,li{margin:6px 0}
+ol,ul{padding-left:22px}
+.meta{color:var(--mute);font-size:14px}
+.box{background:var(--note);border:1.5px solid var(--pt);border-radius:14px;padding:14px 16px;margin:16px 0}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+nav.toc a,.btnlink{display:inline-block;padding:8px 14px;border-radius:99px;background:var(--pt2);color:var(--pt);text-decoration:none;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;background:#fff}
+th{background:#fbf3ee;font-weight:700}
+.scroll{overflow-x:auto}
+a{color:var(--pt)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+
+<style>
+label{display:block;font-size:14px;color:var(--mute);margin:16px 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--pt)}
+.row{display:flex;gap:8px}.row input{flex:1}
+button{min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--pt);color:#fff;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.45;cursor:default}
+button.red{background:#d92d20;width:100%;margin-top:14px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.err{color:#d92d20;min-height:22px;font-size:14px;margin-top:8px}
+.ok{background:#eaf7ee;border:1.5px solid #2e9b57;border-radius:14px;padding:16px;margin-top:16px}
+.step{display:none}.step.on{display:block}
+.test{background:var(--pt2);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px;display:none}
+</style>
+</head>
+<body><div class="wrap">
+<a class="logo" href="index.html">동갑쪽지</a>
+<h1>회원 탈퇴 요청</h1>
+<p>앱을 지웠거나 휴대폰을 바꿨어도, 가입한 휴대폰 번호로 인증하면 여기서 바로 탈퇴할 수 있어요. 앱에서는 <b>홈 맨 아래 → 내 계정 → 회원 탈퇴</b>에서도 할 수 있어요.</p>
+
+<div class="box">
+  <b>탈퇴하면 이렇게 돼요</b>
+  <ul>
+    <li><b>바로 삭제:</b> 휴대폰 번호, 닉네임, 남은 우표·편지지, 동갑 플러스 이용권 (되돌릴 수 없어요)</li>
+    <li><b>정리:</b> 띄워 둔 쪽지는 회수되고, 진행 중인 쪽지와 대화는 끝나요</li>
+    <li><b>일정 기간 보관 후 삭제:</b> 이미 주고받은 쪽지·대화는 탈퇴 후 90일(신고 관련은 처리 후 1년), 구매 기록은 법에 따라 5년 보관 후 삭제돼요. 작성자는 "탈퇴한 사용자"로 표시돼요</li>
+    <li><b>재가입:</b> 같은 번호로는 7일 뒤에 다시 가입할 수 있어요. 영구 정지된 번호는 다시 가입할 수 없어요</li>
+    <li><b>정기결제:</b> 동갑 플러스 정기결제는 구글 플레이·앱스토어의 구독 관리에서 따로 해지해 주세요</li>
+  </ul>
+  자세한 내용은 <a href="privacy.html#p2">개인정보처리방침의 보관 기간</a>을 확인해 주세요.
+</div>
+
+<section class="step on" id="s1">
+  <label for="phone">가입한 휴대폰 번호</label>
+  <div class="row"><input id="phone" inputmode="numeric" maxlength="11" placeholder="- 없이 숫자만" autocomplete="tel"><button id="codeBtn">인증번호 받기</button></div>
+  <div id="codeArea" style="display:none">
+    <label for="code">인증번호 6자리</label>
+    <input id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="문자로 받은 번호">
+    <div class="test" id="testCode"></div>
+    <button id="verifyBtn" style="margin-top:12px;width:100%" disabled>본인 확인</button>
+  </div>
+  <div class="err" id="err1"></div>
+</section>
+
+<section class="step" id="s2">
+  <p style="margin-top:20px"><b id="who"></b> 계정을 찾았어요. 정말 탈퇴할까요?</p>
+  <label for="confirm">확인을 위해 「탈퇴」라고 입력해 주세요</label>
+  <input id="confirm" autocomplete="off" placeholder="탈퇴">
+  <button class="red" id="delBtn" disabled>탈퇴하기</button>
+  <div class="err" id="err2"></div>
+</section>
+
+<section class="step" id="s3">
+  <div class="ok"><b>탈퇴가 완료됐어요.</b><br>그동안 동갑쪽지를 이용해 주셔서 고마워요. 이 휴대폰에 앱이 남아 있다면 지워 주셔도 돼요.</div>
+</section>
+
+<p class="meta" style="margin-top:28px">인증이 안 되거나 번호를 더 이상 쓰지 않는 경우 <a href="mailto:[문의 이메일]?subject=%5B%EB%8F%99%EA%B0%91%EC%AA%BD%EC%A7%80%5D%20%ED%83%88%ED%87%B4%20%EC%9A%94%EC%B2%AD">[문의 이메일]</a>로 가입 번호와 함께 요청해 주시면 본인 확인 후 처리해 드려요.</p>
+
+<footer>
+  <p>주식회사 이지웨이 · 대표 [대표자 성명] · 사업자등록번호 [사업자등록번호] · 통신판매업 신고 [통신판매업 신고번호]<br>
+  [사업장 주소] · 문의 <a href="mailto:[문의 이메일]">[문의 이메일]</a> · [대표 전화번호]</p>
+  <p><a href="index.html">동갑쪽지 안내</a> · <a href="terms.html">이용약관</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="delete.html">회원 탈퇴 요청</a></p>
+</footer>
+
+</div>
+<script>
+{
+const BASE = "https://jrokqwlryjggmngohixg.supabase.co";
+const KEY = "sb_publishable_VY6lQghPRrggx0N_FyuPYQ_Wgd6ckom";
+const ERR = {bad_phone:"휴대폰 번호를 다시 확인해 주세요.", code_limit:"인증번호를 너무 많이 요청했어요. 1시간 뒤에 다시 해 주세요.", code_wrong:"인증번호가 맞지 않아요.", code_expired:"인증번호가 만료됐어요. 다시 받아 주세요.", busy:"지금 요청이 많아요. 잠시 뒤 다시 해 주세요.", sms_failed:"문자를 보내지 못했어요.", banned:"이 번호는 영구 정지 상태예요. 이메일로 요청해 주세요.", no_user:"계정을 찾지 못했어요."};
+const $ = id => document.getElementById(id);
+let phone = "", token = "";
+const step = n => document.querySelectorAll(".step").forEach(s => s.classList.toggle("on", s.id === "s" + n));
+async function post(url, body){
+  const r = await fetch(url, {method:"POST", headers:{apikey:KEY, Authorization:"Bearer " + KEY, "Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const t = await r.text(); let d = null; try{ d = t ? JSON.parse(t) : null; }catch(e){}
+  if(!r.ok){ const c = (d && d.message) || "error"; throw new Error(ERR[c] || "연결에 문제가 있어요. 잠시 뒤 다시 해 주세요."); }
+  return d;
+}
+function newToken(){ const a = new Uint8Array(24); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2,"0")).join(""); }
+$("phone").oninput = () => { $("phone").value = $("phone").value.replace(/\D/g, ""); };
+$("code").oninput = () => { $("code").value = $("code").value.replace(/\D/g, ""); $("verifyBtn").disabled = $("code").value.length !== 6; };
+$("codeBtn").onclick = async () => {
+  const p = $("phone").value; $("err1").textContent = "";
+  if(!/^01[016789]\d{7,8}$/.test(p)){ $("err1").textContent = ERR.bad_phone; return; }
+  $("codeBtn").disabled = true;
+  try{
+    const r = await post(BASE + "/functions/v1/dc-sms", {phone:p});
+    phone = p; $("codeArea").style.display = "block"; $("codeBtn").textContent = "다시 받기";
+    $("testCode").style.display = r.test_code ? "block" : "none";
+    $("testCode").textContent = r.test_code ? "테스트 모드라 문자 대신 여기에 보여드려요: " + r.test_code : "";
+    $("code").value = ""; $("code").focus();
+  }catch(e){ $("err1").textContent = e.message; }
+  setTimeout(() => { $("codeBtn").disabled = false; }, 3000);
+};
+$("verifyBtn").onclick = async () => {
+  $("err1").textContent = ""; $("verifyBtn").disabled = true;
+  try{
+    const t = newToken();
+    const r = await post(BASE + "/rest/v1/rpc/dc_verify_code", {p_token:t, p_phone:phone, p_code:$("code").value});
+    if(r.status !== "login"){ $("err1").textContent = "이 번호로 가입된 계정이 없어요."; $("verifyBtn").disabled = false; return; }
+    token = t; $("who").textContent = (r.me && r.me.nickname ? r.me.nickname + "님" : "회원님") + "(" + phone.slice(0,3) + "-****-" + phone.slice(-4) + ")";
+    step(2);
+  }catch(e){ $("err1").textContent = e.message; $("verifyBtn").disabled = false; }
+};
+$("confirm").oninput = () => { $("delBtn").disabled = $("confirm").value.trim() !== "탈퇴"; };
+$("delBtn").onclick = async () => {
+  $("delBtn").disabled = true; $("err2").textContent = "";
+  try{ await post(BASE + "/rest/v1/rpc/dc_delete_account", {p_token:token}); step(3); }
+  catch(e){ $("err2").textContent = e.message; $("delBtn").disabled = false; }
+};
+}
+</script>
+</body>
+</html>
